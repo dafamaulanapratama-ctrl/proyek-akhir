@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Finance Dashboard</h2>
+
+        <div>
+            <span id="userName"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <ul>
+                <li>Dashboard</li>
+                <li>Transaksi</li>
+                <li>Target Tabungan</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+
+            <section class="summary">
+
+                <div class="card">
+                    <h3>Total Pemasukan</h3>
+                    <p id="incomeTotal">Rp 0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Pengeluaran</h3>
+                    <p id="expenseTotal">Rp 0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Saldo Saat Ini</h3>
+                    <p id="balanceTotal">Rp 0</p>
+                </div>
+
+            </section>
+
+            <section class="forms">
+
+                <div class="card">
+
+                    <h3>Tambah Pemasukan</h3>
+
+                    <form id="incomeForm">
+
+                        <label for="incomeDate">Tanggal</label>
+                        <input type="date" id="incomeDate" required>
+
+                        <input type="text" id="incomeCategory" placeholder="Kategori" required>
+
+                        <input type="number" id="incomeAmount" placeholder="Nominal" required>
+
+                        <input type="text" id="incomeDesc" placeholder="Keterangan">
+
+                        <button type="submit">Simpan</button>
+
+                    </form>
+
+                </div>
+
+                <div class="card">
+                    <h3>Tambah Pengeluaran</h3>
+
+                    <form id="expenseForm">
+
+                        <label for="expenseDate">Tanggal</label>
+                        <input type="date" id="expenseDate" required>
+
+                        <label for="expenseCategory">Kategori</label>
+                        <input type="text" id="expenseCategory" placeholder="Kategori" required>
+
+                        <label for="expenseAmount">Nominal</label>
+                        <input type="number" id="expenseAmount" placeholder="Nominal" required>
+
+                        <label for="expenseDesc">Keterangan</label>
+                        <input type="text" id="expenseDesc" placeholder="Keterangan">
+
+                        <button type="submit">
+                            Simpan
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <section class="card">
+
+                <h3>Filter Tanggal</h3>
+                <label for="startDate">Data awal</label>
+                <input type="date" id="startDate">
+
+                <label for="endDate">Data Akhir</label>
+                <input type="date" id="endDate">
+
+                <button onclick="filterTransactions()">Filter</button>
+                <button onclick="resetFilter()">Reset</button>
+
+            </section>
+
+            <section class="card">
+
+                <h3>Riwayat Transaksi</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Nominal</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="card">
+
+                <h3>Grafik Keuangan</h3>
+
+                <canvas id="financeChart"></canvas>
+
+            </section>
+
+            <section class="card">
+
+                <h3>Target Tabungan</h3>
+                <label for="savingTarget">Target</label>
+                <input type="number" id="savingTarget">
+                <button onclick="saveTarget()">Simpan</button>
+
+                <p>Target : <span id="targetDisplay">Rp 0</span></p>
+
+                <p>Saldo Saat Ini : <span id="currentBalance">Rp 0</span></p>
+
+                <p>Progress : <span id="progressText">0%</span></p>
+
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
